@@ -1,0 +1,6 @@
+column,dtype_after,base_column,derived,required,dtype_rule
+title,str,title,,True,text
+price,float64,price,,False,number
+rating,int64,rating,,False,number
+stock,int64,stock,,False,number
+product_page,str,product_page,,False,text
