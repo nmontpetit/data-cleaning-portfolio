@@ -84,3 +84,29 @@ method you can call individually or all at once via `.clean()`.
 dedupe-after-normalize, derived-value mismatch flags, unknown-category
 preservation, required-field detection, missing-column errors, and full
 export. Add a test for any new `ColumnRule` dtype or phase.
+
+## Demo scraper: website to clean CSV
+`scrapers/books_scraper.py` is a second portfolio piece: the full
+"scrape any website into a clean Excel or CSV file" pipeline, run against
+[books.toscrape.com](https://books.toscrape.com) (a sandbox site built for
+scraping demos). It scrapes the catalog, follows into each product page for
+the stock count, and shows the two things a naive scrape never gives you:
+
+1. **A raw export exactly as found** (`scrapers/output/scraped_books_raw.csv`)
+   — prices as `£51.77` strings, ratings as words ("Three"), availability as
+   prose ("In stock (22 available)").
+2. **A cleaned, audited deliverable** — `clean.csv`, `data-dictionary.csv`,
+   `summary.md` change log, and `audit.json`, produced by the same
+   `DataCleaner` engine used for the cleaning gig. Scraped fields aren't
+   analysis-ready; the extract step turns `£51.77` → `51.77`, `Three` → `3`,
+   and the availability prose into a stock count, with every later change
+   audited.
+
+```bash
+uv run scrapers/books_scraper.py            # scrape 2 catalog pages -> scrapers/output/
+uv run scrapers/books_scraper.py --pages 5  # bigger run
+```
+
+Polite by default: throttled requests, a descriptive User-Agent, malformed
+cards skipped instead of crashing the run, and per-page network failures
+flagged rather than aborting the job.
